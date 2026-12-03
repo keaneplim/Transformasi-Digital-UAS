@@ -74,23 +74,25 @@ Semua skenario dijalankan di luar Tahura. Jumlah: 107 skenario sendiri + 6 skena
 
 ### 1B. Fake GPS: mock location memutar trek GPX (41)
 
+Aplikasi mock: Lockito 3.8.2 (Opsi pengembang → aplikasi lokasi palsu). Uji coba 3 Desember 2026: trek 01 diputar, titik biru Jelajah Taman bergerak ke Gua Jepang ("Terdekat · Gua Jepang 10 m"), Mode demo nonaktif. [ss](bukti/HP/mock_lockito_versi_jacob_2026-12-03.jpg), [ss](bukti/HP/mock_uji_coba_P05_jacob_2026-12-03.jpg)
+
 | ID | Skenario | Hasil | Penjelasan |
 |---|---|---|---|
 | SK-F01-06 | Pembacaan GPS lemah tidak dipakai untuk pemicu |  |  |
-| SK-F02-01 | Getaran saat mendekati POI |  |  |
+| SK-F02-01 | Getaran saat mendekati POI | Lulus | Mock GPX 01 (Lockito), sesi aktif, rute Santai, kecepatan 3 km/jam: banner "Hampir sampai · Gua Jepang" dengan getar muncul pada 50 m (= r + 30, r = 20 m), jarak di banner terus berkurang. Percobaan pertama dengan Lockito terlalu cepat (trek selesai <30 detik): banner muncul pertama di 33 m karena posisi meloncat antar-pembacaan; tidak dipakai. [ss](bukti/F02/SK-F02-01_jacob_2026-12-03_2.jpg), percobaan cepat: [ss](bukti/F02/SK-F02-01_jacob_2026-12-03.jpg) |
 | SK-F02-02 | Pemicu pada 10 POI inti |  |  |
 | SK-F02-03 | Tidak ada pemicu palsu |  |  |
 | SK-F02-04 | Tidak berulang selama berada di dalam radius |  |  |
-| SK-F02-05 | Keluar lalu masuk kembali sebelum 10 menit |  |  |
-| SK-F02-06 | Pemicu ulang setelah keluar dan lewat 10 menit |  |  |
-| SK-F02-07 | Getaran tidak berulang di tepi zona mendekati |  |  |
-| SK-F02-08 | Pendekatan baru setelah menjauh |  |  |
+| SK-F02-05 | Keluar lalu masuk kembali sebelum 10 menit | Lulus | Mock GPX 02 dengan kecepatan Lockito dinaikkan (agar kembali sebelum 10 menit), sesi baru, jam simulasi 09.00: kartu pemicu di awal → "Nanti"; titik keluar ±45 m (> r + 15) lalu kembali ke Gua Jepang (10 m). Setelah >30 detik di gua tidak ada kartu maupun banner. Banner tidak muncul juga sesuai aturan, karena titik tidak pernah lebih jauh dari r + 40 m sehingga pendekatan tidak dimulai ulang. [ss](bukti/F02/SK-F02-05_jacob_2026-12-03.jpg) |
+| SK-F02-06 | Pemicu ulang setelah keluar dan lewat 10 menit | Lulus | Mock GPX 02 (Lockito memutarnya lebih lambat dari file: ±16 menit, bukan 5 menit), sesi baru: kartu pemicu muncul di awal → "Nanti". Titik keluar ±45 m (> r + 15); menit 5–10 tidak ada kartu (titik belum kembali ke gua); ±menit 12 banner "Hampir sampai" (pendekatan baru, bukan kartu); ±menit 16 setelah kembali ke gua kartu pemicu muncul lagi satu kali (≥10 menit sejak pemicu pertama). Dilaporkan penguji, tanpa screenshot. Kondisi SK-F02-06 terpenuhi (keluar > r + 15, kembali ≥10 menit sejak pemicu). Catatan: pemutaran Lockito untuk trek dengan jeda tidak sesuai waktu file (trek 02 ±16 menit; trek 03 setelah 21 menit belum kembali ke gua). Trek 02, titik di gua: [ss](bukti/F02/SK-F02-06_jacob_2026-12-03.jpg); trek 03 masih ±70 m dari gua setelah 21 menit: [ss](bukti/F02/SK-F02-06_jacob_2026-12-03_2.jpg) |
+| SK-F02-07 | Getaran tidak berulang di tepi zona mendekati | Lulus | Mock GPX 04 (Lockito, mengikuti waktu file), sesi baru: selama mondar-mandir di 47–57 m dari Gua Jepang (di antara r + 30 dan r + 40) ±3 menit hanya 1 getar. Tidak pernah muncul kartu "Anda tiba" (trek tidak masuk radius). Dilaporkan penguji, tanpa screenshot. |
+| SK-F02-08 | Pendekatan baru setelah menjauh | Lulus | Lanjutan SK-F02-07 (mock GPX 04): setelah menjauh ke ±75 m (> r + 40) lalu mendekat lagi ke 47 m, muncul 1 getar baru. Total 2 getar dalam satu trek, tanpa kartu "Anda tiba". Dilaporkan penguji, tanpa screenshot. |
 | SK-F02-09 | Melewati POI yang sudah dikunjungi |  |  |
 | SK-F02-13 | Dua POI berdekatan |  |  |
 | SK-F02-17 | Aturan khusus P01 Gerbang |  |  |
-| SK-F02-19 | Tanpa sesi tidak ada pemicu |  |  |
-| SK-F02-20 | Notifikasi pemicu pada layar terkunci |  |  |
-| SK-F02-22 | Izin notifikasi ditolak |  |  |
+| SK-F02-19 | Tanpa sesi tidak ada pemicu | Lulus | Mock GPX 01 (Lockito), tanpa sesi: titik diam di Gua Jepang (10 m) ±1 menit, tidak ada kartu atau notifikasi pemicu. Catatan: Lockito memutar trek jauh lebih cepat dari 1× (selesai <30 detik), tidak memengaruhi skenario ini. [ss](bukti/F02/SK-F02-19_jacob_2026-12-03.jpg) |
+| SK-F02-20 | Notifikasi pemicu pada layar terkunci | Lulus | Mock GPX 01 (Lockito, 3 km/jam), sesi baru tiap aksi, layar dikunci: notifikasi "Anda tiba di Gua Jepang · Ingin mendengar ceritanya?" tampil di layar kunci dengan Dengarkan / Lihat detail / Nanti; ketiga aksi bekerja (dilaporkan penguji). Ketiga aksi dicoba di satu POI (Gua Jepang), bukan tiga POI berbeda. Catatan penting: percobaan pertama dengan setelan baterai bawaan HyperOS, notifikasi baru muncul setelah layar dinyalakan; setelah Penghemat baterai Lockito dan Jelajah Taman diubah ke "Tanpa batasan" (+ notifikasi Lockito diizinkan), notifikasi muncul saat layar mati. Belum diketahui aplikasi mana yang dibekukan; dipastikan di 1C dengan GPS asli. POCO X8 Pro, HyperOS 3.0. [ss](bukti/F02/SK-F02-20_jacob_2026-12-03.jpg), [ss](bukti/F02/SK-F02-20_jacob_2026-12-03_2.jpg) |
+| SK-F02-22 | Izin notifikasi ditolak | Lulus | Notifikasi Jelajah Taman dimatikan lewat Setelan HP (bukan pemasangan baru), sesi baru, mock GPX 01 dengan aplikasi terbuka: kartu pemicu "Anda tiba di Gua Jepang" tetap tampil di dalam aplikasi, tidak macet. Catatan: uji pukul ±19.00 (setelah jam tutup), sehingga pengingat jam tutup muncul lebih dulu dan kartu pemicu baru tampil setelahnya (sesuai UC-A03-3). [ss](bukti/F02/SK-F02-22_jacob_2026-12-03.jpg) |
 | SK-F05-06 | Urutan menurut jarak jalan kaki |  |  |
 | SK-F05-07 | Urutan berubah mengikuti posisi |  |  |
 | SK-A04-03 | Fasilitas dapat dinavigasi |  |  |
