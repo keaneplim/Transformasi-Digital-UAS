@@ -103,7 +103,7 @@ Full text, acceptance criteria and priorities: PRD §3 and §3.1. Test cases: PR
 
 ### POIs (PRD §4.1) — id · name · radius (m)
 
-P01 Gerbang 30 · P02 Monumen 25 · P03 Museum 25 · P04 Kolam Pakar 30 · P05 Gua Jepang 20 + QR · P06 Gua Belanda 20 + QR · P07 Penangkaran Rusa 30 · P08 Hutan Pinus 40 · P09 Area Piknik 40 · P10 Koleksi Flora 25 · P11 Curug Omas 40 (optional, Trekking only; possibly outside the zone, PROGRESS #13).
+P01 Gerbang 30 · P02 Monumen 25 · P03 Museum 25 · P04 Kolam Pakar 30 · P05 Gua Jepang 20 + QR · P06 Gua Belanda 20 + QR · P07 Penangkaran Rusa 30 · P08 Hutan Pinus 40 · P09 Area Piknik 40 · P10 Koleksi Flora 25 · P11 Curug Omas 40 (optional, Trekking only; inside the zone per QA SK-NG-02, PROGRESS #13 closed).
 
 **Facilities** FS01–FS05 (toilet, musala, warung, pos petugas, istirahat) never trigger. Content also has FS06–FS10 from the 7 Nov survey (toilet + musala near Gua Belanda, saung/gazebo rest points), not yet in the PRD (PROGRESS #25).
 

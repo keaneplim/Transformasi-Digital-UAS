@@ -1,0 +1,42 @@
+# SK-A05-05: validator pada salinan data origin/main (f8594f8) yang sengaja dirusak (ID P01 ganda, foto P04 tidak ada, radius P05 500 m). Kode keluar: 1
+WARNING pois.json: DUMMY data — replace with survey data
+WARNING facilities.json: DUMMY data — replace with survey data
+WARNING park.json: DUMMY data — replace with survey data
+WARNING P01: text placeholder
+WARNING P01: showing unverified draft_text (observational mock copy)
+WARNING P01: estimated coordinates [VERIFIKASI] ([VERIFIKASI] No source places the bust; photos on Commons have no geotag. Plaza between museum and gate, to confirm on site.)
+WARNING P01: text placeholder
+WARNING P01: showing unverified draft_text (observational mock copy)
+WARNING P03: text placeholder
+WARNING P03: showing unverified draft_text (observational mock copy)
+WARNING P03: no images
+WARNING P04: text placeholder
+WARNING P04: showing unverified draft_text (observational mock copy)
+WARNING P05: text placeholder
+WARNING P05: showing unverified draft_text (observational mock copy)
+WARNING P06: text placeholder
+WARNING P06: showing unverified draft_text (observational mock copy)
+WARNING P07: text placeholder
+WARNING P07: showing unverified draft_text (observational mock copy)
+WARNING P08: estimated coordinates [VERIFIKASI] ([VERIFIKASI] Pine stands line the path between Gua Jepang and Gua Belanda; the point is the path vertex nearest their midpoint.)
+WARNING P08: text placeholder
+WARNING P08: showing unverified draft_text (observational mock copy)
+WARNING P09: text placeholder
+WARNING P09: showing unverified draft_text (observational mock copy)
+WARNING P09: no images
+WARNING P10: estimated coordinates [VERIFIKASI] ([VERIFIKASI] Commemorative plant collection by the entrance plaza (Commons photo geotag, low precision).)
+WARNING P10: text placeholder
+WARNING P10: showing unverified draft_text (observational mock copy)
+WARNING P11: text placeholder
+WARNING P11: showing unverified draft_text (observational mock copy)
+WARNING FS02: estimated coordinates [VERIFIKASI] ([VERIFIKASI] No musala mapped inside the park; placed at the park office (BP UPTD Tahura).)
+WARNING FS05: estimated coordinates [VERIFIKASI] ([VERIFIKASI] Bench in the pine stand, a few metres from P08.)
+WARNING park.json: opening hours not verified [VERIFIKASI]
+ERROR   duplicate ids: ['P01']
+ERROR   P04: image file missing assets/images/tidak_ada.jpg
+ERROR   P05: radius_m 500 outside 15–50
+ERROR   route santai: unknown POI P02
+ERROR   route sedang: unknown POI P02
+ERROR   route trekking: unknown POI P02
+
+6 error(s), 33 warning(s)
