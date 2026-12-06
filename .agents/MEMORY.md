@@ -41,7 +41,7 @@ How to update (see `rules.md` §9):
 2. First install on ≥2 Android phones now: PB01/02/05/07, offline; fill `qa/DEVICE_CHECK.md` §3.
 3. Sourced POI texts + `key_facts` (F03), P03/P09 photos, 5 ESTIMATE coords (#28), and printed QR codes for P05/P06 before the field test.
 4. QA round 01 outside Tahura (branch `qa`, `rules.md` §9.1); Tahura once at the end of Sprint 5 (TC-01…TC-13 confirmation + demo); usability (≥5 respondents, SUS).
-5. Decide PB12 (OSM vs GPX), #13/#25/#26/#27; branch protection on `main`.
+5. Decide PB12 (OSM vs GPX), #25/#26/#27 (#13 closed 6 Dec); branch protection on `main`.
 
 **Last known check results** (22 Nov, `feat/t25-t23-t31-tracking-finalcall-settings`): content 0 errors (33 warnings) · 19 Python tests pass · `dart format` clean · `flutter analyze` clean · architecture check passed · **347 Flutter tests pass**.
 
