@@ -10,7 +10,7 @@ Metode, langkah, hasil yang diharapkan, label tempat uji, cara uji di luar Tahur
 ## Fase 1 — di luar Tahura
 
 Build (APK): `apk-latest` = Jelajah Taman v0.1.0+1, release build (arm64-v8a) of commit [32018e3](https://github.com/keaneplim/Transformasi-Digital-UAS/commit/32018e386d13724b5ebf258721d7d0d5cc643b05), built 2026-11-23 13:15 UTC.
-Mulai: 24 November 2026 · Selesai: ____
+Mulai: 24 November 2026 · Selesai: 7 Desember 2026
 
 Semua skenario dijalankan di luar Tahura. Jumlah: 107 skenario sendiri + 6 skenario lintas perangkat dari QA2 (Mike).
 
@@ -63,7 +63,7 @@ Semua skenario dijalankan di luar Tahura. Jumlah: 107 skenario sendiri + 6 skena
 | SK-A01-05 | Lapisan satelit tanpa internet | Lulus | Mode pesawat: pesan "Peta satelit butuh internet. Kembali ke peta biasa.", tidak macet. [ss](bukti/A01/SK-A01-05_jacob_2026-11-24.jpg) |
 | SK-A01-06 | Sinyal hilang-timbul | Lulus | Mode pesawat dinyalakan/dimatikan beberapa kali sambil berpindah layar selama sesi: tidak ada galat, fitur tetap berjalan. |
 | SK-A01-07 | Ukuran pemasangan | Lulus | Unduhan APK 63,76 MB; paket 60,8 MB (penginstal); penyimpanan setelah terpasang 69,81 MB. Ruang kosong HP jauh di atas 1 GB. [ss](bukti/A01/SK-A01-07_jacob_2026-11-24.jpg), [ss](bukti/A01/SK-A01-07_jacob_2026-11-24_2.jpg) |
-| SK-INS-01 | Terpasang dan terbuka di ≥2 perangkat uji |  |  |
+| SK-INS-01 | Terpasang dan terbuka di ≥2 perangkat uji | Lulus | Perangkat 1 (QA1): POCO X8 Pro, Android 16, HyperOS 3.0.305.0: APK `32018e3` terpasang (v0.1.0, 60,8 MB, lolos pemindaian keamanan HP), terbuka, dan semua tab dipakai tanpa macet selama uji 1A–1E. Perangkat 2 (QA2): Samsung Galaxy S25 Ultra (SM-S938B/DS), Android 17: terpasang dan terbuka tanpa macet, semua tab dijelajahi (lihat SK-INS-01 di `qa/QA2 - Mike/HASIL.md`). Nama aplikasi di sistem masih "jelajah_taman" (CJ-001). [ss](bukti/INS/SK-INS-01_jacob_2026-11-24.jpg) |
 | SK-INS-02 | Pembaruan di atas versi lama | Lulus | Dilaporkan penguji: sebelum 24 Nov, APK versi lama di HP ini diperbarui ke build `32018e3` tanpa menghapus yang lama; pembaruan berhasil dan aplikasi berjalan normal. Tanpa screenshot (aplikasi kemudian dihapus untuk uji pemasangan baru). |
 | SK-INS-03 | Aplikasi dibuka kembali | Lulus | Aplikasi ditutup penuh lalu dibuka lagi: onboarding tidak diulang, langsung ke Beranda. |
 | SK-KTH-01 | Berpindah aplikasi selama sesi | Lulus | Narasi berputar, aplikasi Kamera dibuka ±2 menit, lalu kembali: sesi, statistik, dan audio tetap utuh. |
@@ -124,24 +124,24 @@ Aplikasi mock: Lockito 3.8.2 (Opsi pengembang → aplikasi lokasi palsu). Uji co
 
 | ID | Skenario | Hasil | Penjelasan |
 |---|---|---|---|
-| SK-F01-01 | Posisi tampil setelah izin diberikan |  |  |
-| SK-F01-02 | Posisi diperbarui saat berjalan |  |  |
-| SK-F01-03 | Deviasi posisi terhadap titik referensi |  |  |
-| SK-F01-05 | Indikator "GPS lemah" |  |  |
-| SK-F01-07 | Lokasi tetap dibaca saat layar mati |  |  |
-| SK-F01-08 | Pengguna diam tetap menghasilkan pembacaan |  |  |
-| SK-F02-15 | Banner saat GPS lemah 60 detik |  |  |
-| SK-F06-06 | Akurasi ETA |  |  |
-| SK-A06-01 | Pemakaian baterai per jam sesi |  |  |
-| SK-A06-02 | Pelacakan saat diam |  |  |
+| SK-F01-01 | Posisi tampil setelah izin diberikan | Lulus | GPS asli, di luar Tahura (±3,0 km dari gerbang). Setelah izin lokasi diizinkan, tab Peta langsung menampilkan "Anda di luar kawasan · 3,0 km ke gerbang" (posisi sudah terbaca; jauh di bawah 10 dtk, dilaporkan penguji). Di Beranda tidak ada penanda posisi (memang tidak dirancang tampil di sana). Keterbatasan: di luar kawasan peta tidak menggambar titik biru dan lingkar akurasi, jadi yang diamati adalah chip jarak ke gerbang, bukan titik biru (titik biru + lingkar akurasi teruji dengan mock GPS di 1B). |
+| SK-F01-02 | Posisi diperbarui saat berjalan | Tidak dijalankan | Dicoba dengan GPS asli di luar Tahura (berjalan bolak-balik), tetapi pergerakan posisi tidak bisa diamati: di luar kawasan peta tidak menggambar titik biru, dan jarak POI di overlay debug tampil "–" (tidak dihitung; pada uji A06-01 pukul 18.01 overlay masih menampilkan jarak ±2,9 km). Yang terlihat hanya pembacaan berjalan: overlay "GPS good (±4–5 m) · 3 dtk (bergerak)", interval kembali 3 dtk saat bergerak. Pergerakan titik biru searah gerak teruji dengan mock GPS di 1B (mis. SK-F06-05, SK-E2E-02). [ss](bukti/F01/SK-F01-02_jacob_2026-12-07.jpg), [ss](bukti/F01/SK-F01-02_jacob_2026-12-07_2.jpg), [ss](bukti/F01/SK-F01-02_jacob_2026-12-07_3.jpg) |
+| SK-F01-03 | Deviasi posisi terhadap titik referensi | Tidak dijalankan | Tidak bisa diukur di luar Tahura: aplikasi tidak menampilkan koordinat dan tidak menggambar posisi pengguna di luar kawasan, sehingga tidak ada titik referensi untuk dibandingkan. Mock GPS tidak bisa dipakai karena selalu mengirim koordinat persis. |
+| SK-F01-05 | Indikator "GPS lemah" | Lulus | GPS asli, di luar Tahura: dari luar ruangan masuk ke ruangan tertutup, overlay debug berubah dari "GPS good (±4–5 m)" menjadi "GPS weak (±35 m)" (20.28): pembacaan >30 m diklasifikasikan lemah sesuai ambang F01. Keterbatasan: di luar kawasan peta tidak menggambar titik posisi, jadi perubahan titik ke abu-abu dan kembalinya indikator saat GPS baik tidak terlihat dengan GPS asli; keduanya teruji dengan mock GPS (titik abu-abu + banner UI12 di SK-F01-06, kembali normal di SK-F06-17). [ss](bukti/F01/SK-F01-05_jacob_2026-12-07.jpg) |
+| SK-F01-07 | Lokasi tetap dibaca saat layar mati | Lulus | Mock GPS (Lockito), sesi aktif, layar terkunci selama trek berjalan: POI yang dilewati tetap terpicu (notifikasi + suara masuk walau layar mati, dan notifikasinya tetap ada di layar kunci setelah titik sudah jauh melewati POI), notifikasi layanan "Jelajah Taman sedang memandu Anda" tetap tampil, dan jejak perjalanan di peta tersambung tanpa celah (dilaporkan penguji, tanpa screenshot). Dijalankan dengan mock GPS, bukan GPS asli 15 menit seperti tertulis di skenario. Perangkat kedua: QA2. |
+| SK-F01-08 | Pengguna diam tetap menghasilkan pembacaan | Lulus | Mock GPS (Lockito), sesi aktif, POI belum terpicu: Lockito dijeda tepat setelah jarak POI di overlay ≤ radius; kartu pemicu muncul 2,49 dtk setelah titik berhenti (stopwatch, dilaporkan penguji; batas ≤10 dtk). Pembacaan tetap berjalan walau posisi tidak berubah (tanpa filter jarak, D14). Dijalankan dengan mock GPS, bukan GPS asli seperti tertulis di skenario. |
+| SK-F02-15 | Banner saat GPS lemah 60 detik | Lulus | Menu debug, "GPS lemah tiruan": selama aktif, banner Pindai QR / Pilih manual tampil di tab Peta, tidak bergantung pada jarak ke POI; saat dinonaktifkan banner langsung hilang (dilaporkan penguji). Catatan: tombol tiruan memaksa banner tampil langsung (`guide_controller.dart` `gpsWeakBanner`), jadi aturan "setelah 60 detik" tidak teruji di sini. Banner yang muncul dari pembacaan lemah sungguhan (mock akurasi 40–50 m) terbukti di SK-F01-06; waktu 60 detiknya tidak diukur. Di layar navigasi banner tidak muncul (CJ-013). |
+| SK-F06-06 | Akurasi ETA | Tidak dijalankan | Navigasi hanya tersedia di jalur dalam kawasan, dan dengan mock GPS waktu tempuh ditentukan kecepatan yang diatur di Lockito, bukan jalan kaki, sehingga ETA tidak bisa dibandingkan dengan waktu tempuh nyata. Ruas menanjak hanya ada di Tahura. |
+| SK-A06-01 | Pemakaian baterai per jam sesi | Lulus | GPS asli (mock location dimatikan), di luar Tahura (±3,0 km dari gerbang), penguji di dalam ruangan tanpa berjalan (sesekali membuka HP untuk melihat jam/baterai dan memutar narasi Gua Jepang, Monumen, Museum), layar terkunci di sela itu, Wi-Fi + data seluler menyala, charger dicabut, aplikasi baterai "No restrictions". Sesi rute Santai: 17.01 baterai 70% → 18.01 baterai 64% (durasi sesi 1:00) = **turun 6% dalam 60 menit** (batas ≤15%). Angka 6% adalah penurunan seluruh HP, jadi bagian Jelajah Taman ≤6%. Overlay debug di akhir: "GPS good (±6 m) · 10 dtk (diam)", artinya GPS tetap aktif dan interval sudah dilonggarkan ke 10 dtk karena diam (A06). Jarak sesi bertambah 0,1 km tanpa berjalan (pergeseran GPS dan gerak kecil di dalam ruangan; catatan, bukan cacat). Karena penguji tidak berjalan, hasil ini lebih hemat daripada pengunjung yang terus berjalan (interval 3 dtk). Layar "Battery details" HP (51,13%, GPS 1 j 17 mnt) adalah akumulasi sejak pengisian penuh terakhir, tidak bisa dibatasi 1 jam; dilampirkan sebagai pendukung saja. Durasi tampil "1:00:" terpotong (CJ-005). Perangkat kedua: QA2 (lintas perangkat). [awal](bukti/A06/SK-A06-01_jacob_2026-12-07_awal.jpg), [akhir](bukti/A06/SK-A06-01_jacob_2026-12-07_akhir.jpg), [baterai](bukti/A06/SK-A06-01_jacob_2026-12-07_baterai.jpg) |
+| SK-A06-02 | Pelacakan saat diam | Lulus | Mock GPS (Lockito), sesi aktif, Lockito dijeda di jalur sebelum Hutan Pinus dengan semua POI berstatus outside (Hutan Pinus 77 m / r40): overlay "GPS good (±3 m) · 10 dtk (diam)" (21.36). Setelah Lockito dilanjutkan, overlay berubah ke "3 dtk (bergerak)" dalam <3 dtk (dilaporkan penguji), Hutan Pinus menjadi approaching (65 m) dengan banner "Hampir sampai"; kartu "Anda tiba di Kawasan Hutan Pinus" muncul 4,53 dtk setelah jarak ≤ r (stopwatch; overlay 30 m / r40, triggered; batas ≤10 dtk). Catatan: dari kode (`tracking_policy.dart`, `guide_controller.dart` `_keepFastGps`), mode diam hanya aktif bila tidak ada POI yang approaching (> r + 30 m dari semua POI) dan GPS kembali ke 3 dtk begitu posisi bergeser ≥5 m atau masuk zona approaching, sehingga waktu pemicu setelah diam sama dengan kondisi normal (bandingkan SK-F01-08, 2,49 dtk). Jeda Lockito di dalam zona approaching (mis. Museum 41 m / r25) tetap 3 dtk (bergerak) sesuai rancangan. Skenario menyebut diam 10 menit; mode diam aktif setelah 60 dtk. [diam](bukti/A06/SK-A06-02_jacob_2026-12-07.jpg), [bergerak](bukti/A06/SK-A06-02_jacob_2026-12-07_2.jpg), [kartu](bukti/A06/SK-A06-02_jacob_2026-12-07_3.jpg) |
 
 ### 1D. Papan QR cetak (3)
 
 | ID | Skenario | Hasil | Penjelasan |
 |---|---|---|---|
-| SK-A02-01 | QR Gua Jepang, luring |  |  |
-| SK-A02-02 | QR Gua Belanda, luring |  |  |
-| SK-A02-06 | QR di kondisi gelap |  |  |
+| SK-A02-01 | QR Gua Jepang, luring | Lulus | Mode pesawat menyala (ikon pesawat di status bar), QR dari `QR_uji_Jacob.png` di layar laptop (bukan papan cetak). QR sudah berada di depan kamera sebelum pemindai dibuka; dari pemindai dibuka sampai detail tampil ±1 dtk (dilaporkan penguji, batas ≤3 dtk). Detail Gua Jepang terbuka dengan label Dikunjungi dan Ada kode QR, narasi 02:24. Jarak "410 m dari Anda" dihitung dari gerbang karena penguji di luar kawasan (CJ-002). [ss](bukti/A02/SK-A02-01_jacob_2026-12-07.jpg) |
+| SK-A02-02 | QR Gua Belanda, luring | Lulus | Mode pesawat menyala (ikon pesawat di status bar), QR dari `QR_uji_Jacob.png` di layar laptop (bukan papan cetak). QR sudah berada di depan kamera sebelum pemindai dibuka; dari pemindai dibuka sampai detail tampil ±1 dtk (dilaporkan penguji, batas ≤3 dtk). Detail Gua Belanda terbuka dengan label Dikunjungi dan Ada kode QR, narasi 02:31. [ss](bukti/A02/SK-A02-02_jacob_2026-12-07.jpg) |
+| SK-A02-06 | QR di kondisi gelap | Tidak dijalankan | QR cetak tidak tersedia. |
 
 ### 1E. Skenario QA2 (Mike) yang juga diuji di HP Anda (6)
 
@@ -149,36 +149,38 @@ Skenario sensitif perangkat. QA2 (Mike) juga menjalankannya di HP-nya sendiri; t
 
 | ID | Skenario | Hasil | Penjelasan |
 |---|---|---|---|
-| SK-F03-09 | Cadangan Text-to-Speech perangkat |  |  |
-| SK-F04-01 | Satu kunjungan POI dengan layar terkunci |  |  |
-| SK-F04-07 | Kontrol media di layar kunci |  |  |
-| SK-F04-13 | Suara tersedia tanpa internet |  |  |
-| SK-A03-02 | Suara dan notifikasi |  |  |
-| SK-F08-03 | Uji 200 langkah |  |  |
+| SK-F03-09 | Cadangan Text-to-Speech perangkat | Tidak dijalankan | Prasyarat tidak terpenuhi: skenario membutuhkan build uji dengan satu POI tanpa berkas audio (disiapkan pengembang). Di build `32018e3` semua POI P01–P11 memiliki berkas MP3, dan TTS cadangan hanya dipakai bila MP3 tidak ada atau gagal diputar (`guide_controller.dart`, `narrationSource`). |
+| SK-F04-01 | Satu kunjungan POI dengan layar terkunci | Lulus | Mock GPS (Lockito), earphone terpasang, layar terkunci: pemicu diterima, narasi diputar, lalu dijeda dan dilanjutkan dengan tombol earphone tanpa membuka aplikasi (dilaporkan penguji, tanpa screenshot). Jeda/lanjut lewat layar kunci/notifikasi tidak bisa karena pemutar media tidak tampil (SK-F04-07, CD-007). |
+| SK-F04-07 | Kontrol media di layar kunci | Gagal | Narasi sedang diputar, layar terkunci (18.31): layar kunci tidak menampilkan judul narasi maupun tombol jeda/lanjut; di tirai notifikasi hanya ada notifikasi layanan "Jelajah Taman sedang memandu Anda", tanpa pemutar media. Sama dengan CD-007 (QA2, Samsung), kini juga di POCO X8 Pro, Android 16, HyperOS 3.0. [ss](bukti/F04/SK-F04-07_jacob_2026-12-07.jpg), [ss](bukti/F04/SK-F04-07_jacob_2026-12-07_2.jpg) |
+| SK-F04-13 | Suara tersedia tanpa internet | Lulus | Mock GPS (Lockito), mode pesawat: arahan navigasi suara terdengar dalam Bahasa Indonesia (dilaporkan penguji, tanpa screenshot). |
+| SK-A03-02 | Suara dan notifikasi | Lulus | Jam simulasi (menu debug), layar terkunci: pengingat "Segera menuju gerbang sekarang · Kawasan tutup pukul 16.00 …" tampil sebagai notifikasi di layar kunci (20.01), bersama notifikasi "Hampir sampai: Museum Ir. H. Djuanda · Sekitar 50 m lagi"; pengingat juga disampaikan lewat suara (dilaporkan penguji). Catatan: pada percobaan awal pengingat tidak muncul; berhasil setelah beberapa kali percobaan (penyebab tidak diketahui, penguji tidak mencatat langkah percobaan yang gagal). Berbeda dengan QA2 (CD-010, notifikasi tidak muncul di Samsung). [ss](bukti/A03/SK-A03-02_jacob_2026-12-07.jpg) |
+| SK-F08-03 | Uji 200 langkah | Gagal | 200 langkah dihitung manual, sesi baru untuk setiap percobaan. HP di saku: aplikasi 254 langkah (+27%, di luar batas 180–220); penguji merasa HP banyak bergoyang di saku. HP di tangan: 185 langkah (−7,5%, dalam batas). Satu dari dua percobaan di luar batas ≤10%, sehingga AC "setiap percobaan" tidak terpenuhi di POCO X8 Pro (QA2: Lulus di HP-nya). CJ-014. [saku](bukti/F08/SK-F08-03_jacob_2026-12-07_saku.jpg), [tangan](bukti/F08/SK-F08-03_jacob_2026-12-07_tangan.jpg) |
 
 ## Fase 2 — di Tahura
 
-Build (APK): ______ (APK kandidat final) · Tanggal: ____
+Build (APK): — · Tanggal: — (tidak dijalankan)
+
+**Keputusan tim 7 Desember 2026:** uji lapangan di Tahura dibatalkan; semua skenario diuji dengan mock GPS di Fase 1. Baris di bawah diisi `Tidak dijalankan` dengan rujukan ke hasil Fase 1 dan daftar hal yang belum terverifikasi tanpa ke lapangan.
 
 Hanya skenario yang harus dikonfirmasi di dalam Tahura karena kondisi taman (kanopi, tanjakan, sinyal, mulut gua) dapat mengubah hasilnya. Skenario ini juga sudah dijalankan di Fase 1; hasil Fase 2 dicatat terpisah di sini.
 
 | ID | Skenario | Hasil | Penjelasan |
 |---|---|---|---|
-| SK-F01-03 | Deviasi posisi terhadap titik referensi |  |  |
-| SK-F02-02 | Pemicu pada 10 POI inti |  |  |
-| SK-F02-03 | Tidak ada pemicu palsu |  |  |
-| SK-A02-01 | QR Gua Jepang, luring |  |  |
-| SK-A02-02 | QR Gua Belanda, luring |  |  |
-| SK-A02-06 | QR di kondisi gelap |  |  |
-| SK-F06-03 | Mencapai tiga tujuan hanya dengan navigasi |  |  |
-| SK-F06-06 | Akurasi ETA |  |  |
-| SK-E2E-01 | 1. Start |  |  |
-| SK-E2E-02 | 2. Explore |  |  |
-| SK-E2E-03 | 3. Location Trigger |  |  |
-| SK-E2E-04 | 4. Information |  |  |
-| SK-E2E-05 | 5. Recommendation |  |  |
-| SK-E2E-06 | 6. Search Destination |  |  |
-| SK-E2E-07 | 7. Navigation |  |  |
-| SK-E2E-08 | 8. Lanjut eksplorasi dan pengingat |  |  |
-| SK-E2E-09 | 9. Selesai |  |  |
-| SK-F04-01 | Satu kunjungan POI dengan layar terkunci · bagian QA2 |  |  |
+| SK-F01-03 | Deviasi posisi terhadap titik referensi | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Pengukuran deviasi dengan GPS asli dilakukan di luar Tahura: lihat Fase 1 SK-F01-03 (1C). Belum terverifikasi: deviasi GPS di bawah kanopi hutan dan di lembah Dago Pakar. |
+| SK-F02-02 | Pemicu pada 10 POI inti | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Logika pemicu teruji di Fase 1 SK-F02-02 (mock GPX 06b, 9/9 POI ≤10 dtk). Belum terverifikasi: pemicu dengan GPS asli di bawah kanopi; koordinat P02, P08, P10 masih ESTIMATE (#28); koordinat P09 dari OSM, bukan survei. |
+| SK-F02-03 | Tidak ada pemicu palsu | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Logika teruji di Fase 1 SK-F02-03 (mock GPX 06b, 0 pemicu palsu). Belum terverifikasi: pemicu palsu akibat lompatan GPS asli di lapangan; tumpang tindih radius P07/P09 (CJ-012) belum dicek di lokasi. |
+| SK-A02-01 | QR Gua Jepang, luring | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Pemindaian QR luring diuji di luar Tahura: lihat Fase 1 SK-A02-01 (1D). Belum terverifikasi: papan QR terpasang di mulut Gua Jepang (cahaya, jarak, GPS hilang di dalam gua). |
+| SK-A02-02 | QR Gua Belanda, luring | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Pemindaian QR luring diuji di luar Tahura: lihat Fase 1 SK-A02-02 (1D). Belum terverifikasi: papan QR terpasang di mulut Gua Belanda. |
+| SK-A02-06 | QR di kondisi gelap | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Kondisi gelap ditiru di luar Tahura: lihat Fase 1 SK-A02-06 (1D). Belum terverifikasi: cahaya sebenarnya di dalam/mulut gua. |
+| SK-F06-03 | Mencapai tiga tujuan hanya dengan navigasi | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Logika navigasi teruji di Fase 1 SK-F06-03 (mock GPX 06 + 09, mode pesawat, 3 tujuan tercapai). Belum terverifikasi: kecocokan graf jalur OSM dengan jalan setapak sebenarnya (PB12) dan arah belokan di lapangan. |
+| SK-F06-06 | Akurasi ETA | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Tidak bisa diganti mock GPS: ETA dengan tanjakan hanya dapat dibandingkan dengan waktu jalan kaki sebenarnya di jalur taman. Lihat Fase 1 SK-F06-06. Belum terverifikasi: akurasi ETA (3 km/jam + 1 mnt per 10 m naik, D09) terhadap waktu tempuh nyata. |
+| SK-E2E-01 | 1. Start | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-01 (mock GPX 06, mode pesawat). Belum terverifikasi: mulai sesi di gerbang dengan GPS asli. |
+| SK-E2E-02 | 2. Explore | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-02. Belum terverifikasi: penghitung langkah saat benar-benar berjalan di jalur (pedometer diuji QA2 di SK-F08-03). |
+| SK-E2E-03 | 3. Location Trigger | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-03 (layar terkunci, notifikasi + getar). Belum terverifikasi: pemicu dengan GPS asli di Gua Jepang. |
+| SK-E2E-04 | 4. Information | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-04 (Sebagian: tanpa pemutar media di layar kunci, CD-007). Belum terverifikasi: saran pindai QR saat GPS benar-benar hilang di gua. |
+| SK-E2E-05 | 5. Recommendation | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-05. Belum terverifikasi: jarak dan waktu rekomendasi terhadap jalur sebenarnya (graf OSM, PB12). |
+| SK-E2E-06 | 6. Search Destination | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-06. Belum terverifikasi: letak toilet/fasilitas sebenarnya. |
+| SK-E2E-07 | 7. Navigation | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-07. Belum terverifikasi: arahan suara di persimpangan jalur sebenarnya. |
+| SK-E2E-08 | 8. Lanjut eksplorasi dan pengingat | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-08 (jam simulasi). Belum terverifikasi: jam tutup ±16.00 [VERIFIKASI] dan waktu jalan ke gerbang yang sebenarnya. |
+| SK-E2E-09 | 9. Selesai | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Alur teruji di Fase 1 SK-E2E-09. Belum terverifikasi: jarak, langkah, dan kkal ringkasan dari jalan kaki sebenarnya. |
+| SK-F04-01 | Satu kunjungan POI dengan layar terkunci · bagian QA2 | Tidak dijalankan | Tidak dijalankan di Tahura (keputusan tim 7 Des 2026: uji lapangan di Tahura dibatalkan, pengujian memakai mock GPS di Fase 1). Bagian QA2: lihat hasil Mike di `qa/QA2 - Mike/HASIL.md` (SK-F04-01) dan Fase 1 1E di file ini. Belum terverifikasi: suara dan getar di layar terkunci saat berjalan di taman. |

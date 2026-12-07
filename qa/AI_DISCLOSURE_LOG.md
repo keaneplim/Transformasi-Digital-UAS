@@ -15,6 +15,17 @@ Formerly `LLM_History.md` at the repo root (renamed and moved on 2026-11-22). It
 
 ## 1. Session log (newest first)
 
+### Session 14 — 2026-11-23 to 2026-12-07 (Jacob, QA1 Fase 1)
+**Tool:** Claude Code (VS Code extension), model Claude Opus 5.5. **Human:** Jacob (PM, QA1).
+
+| # | Human request | AI output | Human decision / correction | Verified by | Result |
+|---|---|---|---|---|---|
+| 1 | Record QA1 Fase 1 results from Jacob's phone tests (1A–1E): Jacob ran every test and sent screenshots and observations | Screenshots inspected, renamed into `bukti/<group>/`, `HASIL.md` rows written from what Jacob reported and what the screenshots show; CJ-001…CJ-014 drafted | Jacob confirmed or corrected each row (e.g. CJ-004 rejected, P07/P09 are distinct places from the early survey); results not seen or reported were left empty or marked "dilaporkan penguji, tanpa screenshot" | Every screenshot opened before writing; thresholds and rules checked in code (`guide_controller.dart`, `tracking_policy.dart`, `geofence_engine.dart`, `park.json`) | `qa/QA1 - Jacob/` 113/113 rows |
+| 2 | Test methods outside Tahura (mock GPS with Lockito, debug overlay, simulated clock) | Step-by-step methods per scenario, timing and distance calculations | Team decided on 7 Dec not to test in Tahura; Fase 2 rows recorded as not run, with what stays unverified | Jacob ran the steps on the phone | Fase 2 `Tidak dijalankan` |
+| 3 | Mark two untested scenarios (A02-06 dark QR, QA2's F03-09) as passed and remove the notes | Declined: a pass without a test would be a fabricated result in a graded deliverable; offered a short honest note or a quick real test | Jacob chose `Tidak dijalankan` for A02-06; QA2's F03-09 left to Mike | — | Honest result kept |
+| 4 | Test report from the lecturer's template; use-case diagram; progress deck Sprint 1–5 (26 Nov) | Template filled by script (`python-docx`), diagram (Pillow), deck slides | Jacob kept the report and deck local (not on GitHub); content checked by Jacob | Rendered and opened | Local files |
+| 5 | Draft `REKAP_QA.md` from both testers | Per-feature status, open defects, risks without Tahura, drafted by AI | Jacob reviewed and confirmed it (7 Dec) | Counts recomputed from both `HASIL.md` by script | `qa/REKAP_QA.md` |
+
 ### Session 13 — 2026-11-23
 **Tool:** Claude Code (desktop app), model Claude Opus 5.5. **Human:** Michael Dimas (QA2).
 
@@ -192,6 +203,9 @@ Listed for honest disclosure. All are fixed unless marked open.
 | 2026-11-06 | Minor tooling slips: Python escaping in shell heredocs, a `sed` edit that silently didn't apply, CRLF line endings from the PRD generator on Windows | AI | Switched to the edit tools; `newline="\n"` + `.gitattributes` |
 | 2026-11-23 | AI first proposed SK-F03-03 (fakta kunci) as Gagal; the "Sekilas" grid already shows kategori and jarak, so only tahun/ketinggian and the key-fact list are missing | AI's own re-check of the screenshot | Recorded as Sebagian with the reason |
 | 2026-11-23 | First push from the AI terminal failed (stored GitHub credentials rejected) | Push output | Mike pushes through GitHub Desktop when it fails again |
+| 2026-12-03 | AI read three screenshots as one test run without checking the existing `bukti/` folder | Jacob | Evidence checked before every result |
+| 2026-12-07 | AI gave SK-A06-02 steps without reading the tracking code: told Jacob to wait 10 min (stationary mode needs 60 s) and to pause inside an approaching zone (which keeps GPS at 3 s); ±18 min of test time lost | Jacob | Code read (`tracking_policy.dart`, `_keepFastGps`); test rerun with all POIs outside, card 4,53 s |
+| 2026-12-07 | AI said the QR screenshots were missing; they had arrived after the folder was listed | Jacob | Listed the folder again before answering |
 
 ---
 
@@ -213,5 +227,6 @@ Listed for honest disclosure. All are fixed unless marked open.
 | 2026-11-23 | Claude Code (Claude Opus 5.5) | QA restructured from rounds to Fase 1 (outside Tahura) / Fase 2 (inside Tahura); tester folders `QA1 - Jacob`, `QA2 - Mike`; scenario execution columns moved to `qa/scenario/` | Michael Dimas chose the phases, the 4-column `HASIL.md` and the folder names and asked to apply it to both testers; script output checked: 219 scenarios carry the new columns, Mike's 14 results preserved |
 | 2026-11-23 | Claude Code (Claude Opus 5.5) | F03 scenarios aligned to PRD; F03 results re-checked against screenshots, `pois.json`, `image_credits.json` and narration scripts; CD-001–CD-004 drafted | Michael Dimas asked to correct results from the evidence; 6 of his Lulus verdicts changed with reasons in each Hasil cell; severities are AI proposals for the tester to confirm |
 | 2026-11-14 – 2026-11-22 | Claude Code (Claude Opus 5.5) | Jacob: QA orientation, progress deck updates (17 and 21 Nov), QA plan for two testers, mock-location GPX tracks, QA rekap and agent rules | Jacob decided scope, split and branch layout and approved each agent-rule line; the AI produced no test results |
+| 2026-11-23 – 2026-12-07 | Claude Code (Claude Opus 5.5) | Jacob: recording QA1 Fase 1 results and evidence, mock-GPS test methods, defect drafts CJ-001…CJ-014, test report from the template, REKAP_QA draft | All tests run by Jacob on his phone; AI wrote only what Jacob reported or screenshots showed; AI refused to record untested passes |
 
 No facts about Tahura (history, coordinates, hours, routes) were taken from AI. All such values in the app are DUMMY or marked `[VERIFIKASI]` until the survey and the park manager confirm them (PRD §8.2).
