@@ -23,7 +23,8 @@ QA verdict per feature lives in `qa/REKAP_QA.md` (written by Jacob after each te
 - QA1 113/113 rows (98 Lulus, 6 Sebagian, 4 Gagal, 5 Tidak dijalankan); QA2 114/118 (USB-01…04 usability not run).
 - Feature status: **Lulus** F05, A04, A06, A07, installation, onboarding/home/settings, non-goals; **Sebagian** F01, F02, F06, F07, A01, A02, main flow, robustness; **Gagal** (open Mayor defect) F03 (CD-001/002/003/009, content), F04 (CD-007 no lock-screen media controls, both phones), F08 (CJ-014 pedometer in pocket +27% on POCO), A03 (CD-010 reminder notification missing on Samsung), A05 (CD-005 DUMMY data); **Belum diuji** usability + SUS (PB20).
 - **Fase 2 (Tahura) not run: team decision 7 Dec 2026**, all field scenarios covered with mock GPS. Unverified without the field: GPS accuracy under canopy/caves, ESTIMATE coordinates (#28), P09 position (#29, CJ-012), OSM graph and uphill ETA (PB12, SK-F06-06), printed QR in the dark (SK-A02-06), closing hours `[VERIFIKASI]`.
-- To check before the final report: QA2 SK-F03-09 (TTS fallback) marked Lulus though every POI in `32018e3` has an MP3; QA2 SK-F01-01 reports a blue dot outside the park, where the map draws none.
+- QA2 SK-F03-09 (TTS fallback) was run on an APK Mike rebuilt with one POI's audio removed (scenario precondition). QA2 SK-F01-01 has no evidence; at the reported distance (±115 km) the map draws no visitor dot, so the row needs rewording by QA2.
+- Usability + SUS (PB20, SK-USB-01…04) not run before the deadline (team decision 7 Dec): SUS ≥68 is unproven.
 
 ## Open questions (need team/lecturer input)
 - [ ] Was the PRD baseline approved? Record PMO decision + any revisions in PRD §9 and Change Log §10.

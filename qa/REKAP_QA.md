@@ -30,7 +30,7 @@ Ringkas hasil = Lulus / Sebagian / Gagal / Tidak dijalankan, gabungan kedua peng
 |---|---|---|---|---|---|---|---|---|---|
 | F01 Location Awareness | PB02 | Jacob | 9/1/1/2 | Sebagian | Luar | `32018e3` | 7 Des | CJ-006 | F01-09 Gagal (lokasi dimatikan tanpa ajakan). F01-02/03 tidak bisa diamati di luar kawasan (titik posisi tidak digambar). Akurasi GPS di Tahura belum terverifikasi |
 | F02 Location-Based Trigger | PB06, PB07 | Jacob | 21/2/0/0 | Sebagian | Luar | `32018e3` | 7 Des | CJ-008, CJ-012 | Semua pemicu ≤10 dtk (mock). P09 terpicu di P07 (data radius/koordinat, #29) |
-| F03 Multimodal Exploration | PB08, PB09 | Mike | 9/4/2/1 | Gagal | Luar | `32018e3` | — | CD-001, CD-002, CD-003, CD-004, CD-009 | Konten: fakta kunci kosong, foto P03/P09, sumber, teks `[ISI]`. F03-09 TTS cadangan: QA2 Lulus, QA1 tidak dapat menjalankan (semua POI punya MP3) — perlu dicek |
+| F03 Multimodal Exploration | PB08, PB09 | Mike | 9/4/2/1 | Gagal | Luar | `32018e3` | — | CD-001, CD-002, CD-003, CD-004, CD-009 | Konten: fakta kunci kosong, foto P03/P09, sumber, teks `[ISI]`. F03-09 TTS cadangan: QA2 Lulus dengan APK yang dibangun ulang tanpa audio satu POI (prasyarat skenario); QA1 tidak memiliki build itu |
 | F04 Eyes-Free Interaction | PB11 | Mike | 16/1/2/0 | Gagal | Luar | `32018e3` | — | CD-007, CD-010 | Tidak ada kontrol media di layar kunci (kedua HP). Jeda/lanjut lewat tombol earphone berfungsi |
 | F05 Search & Destination | PB13 | Jacob | 16/0/0/0 | Lulus | Luar | `32018e3` | 24 Nov – 6 Des | CJ-002 (Minor) | |
 | F06 Navigation | PB12, PB14 | Jacob | 16/1/0/1 | Sebagian | Luar | `32018e3` | 7 Des | CJ-009, CJ-011, CJ-013 | F06-04 reroute 11 dtk (≤5 dtk tidak terbukti). F06-06 ETA tidak bisa diuji tanpa jalan nyata. Graf dari OSM (PB12) |
@@ -48,7 +48,7 @@ Ringkas hasil = Lulus / Sebagian / Gagal / Tidak dijalankan, gabungan kedua peng
 | Ketahanan | — | Jacob | 3/1/1/0 | Sebagian | Luar | `32018e3` | 25 Nov | CJ-003, CJ-005, CJ-010 | Landscape tumpang tindih; simulasi demo tertahan saat layar mati (HyperOS) |
 | Onboarding, Beranda, Setelan | PB18 | Mike | 11/0/0/0 | Lulus | Luar | `32018e3` | — | — | |
 | Non-goals dan teks antarmuka | — | Mike | 12/0/0/0 | Lulus | Luar | `32018e3` | — | — | |
-| Usability + SUS | PB20 | Mike | 0/0/0/0 | Belum diuji | — | — | — | — | Butuh ≥5 responden, SUS ≥68 |
+| Usability + SUS | PB20 | Mike | 0/0/0/0 | Belum diuji | — | — | — | — | Tidak dijalankan sebelum tenggat (keputusan tim 7 Des); target ≥5 responden, SUS ≥68 tidak terbukti |
 
 Status mengikuti definisi di atas: `Gagal` bila ada cacat Mayor terbuka, `Sebagian` bila ada skenario Sebagian/Gagal (Minor) atau tidak dijalankan.
 
